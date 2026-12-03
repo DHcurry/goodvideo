@@ -102,6 +102,7 @@ class ComicGenPipeline:
         self._kling_model = None
         self._vidu_model = None
         self._mulerouter_video_model = None
+        self._minimax_video_model = None
 
         # Pre-download Demucs model in background so first dub request is fast
         self._demucs_ready = threading.Event()
@@ -3277,8 +3278,22 @@ class ComicGenPipeline:
             use_mulerouter = backend == "mulerouter" and (
                 model_name_lower.startswith("seedance")
             )
+            use_minimax = backend == "minimax" or model_name_lower.startswith(("minimax", "hailuo"))
 
-            if use_mulerouter:
+            if use_minimax:
+                if self._minimax_video_model is None:
+                    from ...models.minimax import MiniMaxVideoModel
+                    self._minimax_video_model = MiniMaxVideoModel({})
+                video_path, _ = self._minimax_video_model.generate(
+                    prompt=task.prompt,
+                    output_path=output_path,
+                    img_url=img_url,
+                    img_path=img_path,
+                    model=task.model,
+                    duration=task.duration or 6,
+                    resolution=task.resolution or "768P",
+                )
+            elif use_mulerouter:
                 if self._mulerouter_video_model is None:
                     from ...models.mulerouter import MuleRouterVideoModel
                     self._mulerouter_video_model = MuleRouterVideoModel({})

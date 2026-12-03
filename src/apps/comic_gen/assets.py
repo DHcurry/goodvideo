@@ -51,15 +51,22 @@ class AssetGenerator:
         self.config = config or {}
         self.model = WanxImageModel(self.config.get('model', {}))
         self._mulerouter_image_model = None
+        self._minimax_image_model = None
         self.output_dir = self.config.get('output_dir', 'output/assets')
 
     def _get_model_for(self, model_name: str) -> "ImageGenModel":
         """Route to the correct image adapter based on model name."""
-        if model_name and model_name.startswith("gpt-image"):
+        lower = (model_name or "").lower()
+        if lower.startswith("gpt-image"):
             if self._mulerouter_image_model is None:
                 from ...models.mulerouter import MuleRouterImageModel
                 self._mulerouter_image_model = MuleRouterImageModel({})
             return self._mulerouter_image_model
+        if lower.startswith(("image-01", "minimax")):
+            if self._minimax_image_model is None:
+                from ...models.minimax import MiniMaxImageModel
+                self._minimax_image_model = MiniMaxImageModel({})
+            return self._minimax_image_model
         return self.model
 
     def generate_character(self, character: Character, generation_type: str = "all", prompt: str = "", positive_prompt: str = None, negative_prompt: str = "", batch_size: int = 1, model_name: str = None, i2i_model_name: str = None, size: str = None) -> Character:

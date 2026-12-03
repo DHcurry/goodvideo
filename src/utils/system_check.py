@@ -45,6 +45,16 @@ def get_ffmpeg_path() -> str:
         logger.info(f"Using system ffmpeg at: {system_ffmpeg}")
         return system_ffmpeg
 
+    # Fall back to imageio-ffmpeg static binary if installed in the Python environment
+    try:
+        import imageio_ffmpeg
+        bundled_ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+        if bundled_ffmpeg and os.path.exists(bundled_ffmpeg):
+            logger.info(f"Using imageio-ffmpeg binary at: {bundled_ffmpeg}")
+            return bundled_ffmpeg
+    except Exception:
+        pass
+
     # On Windows, shutil.which() may fail if PATH wasn't refreshed after install.
     # Check common Windows installation paths as fallback.
     if platform.system() == "Windows":

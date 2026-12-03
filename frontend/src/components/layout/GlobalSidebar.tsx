@@ -1,22 +1,23 @@
 "use client";
 
-import { LayoutGrid, Layers, Wand2, Settings, FileText } from "lucide-react";
+import { LayoutGrid, Layers, Wand2, Settings, FileText, ShoppingBag } from "lucide-react";
 import { useTranslations } from "next-intl";
 import clsx from "clsx";
 import LumenXBranding from "./LumenXBranding";
 import { isTauri } from "@/lib/transport";
 
-export type GlobalTab = "workspace" | "library" | "editor" | "playground" | "settings";
+export type GlobalTab = "workspace" | "ecommerce" | "library" | "editor" | "playground" | "settings";
 
 interface GlobalSidebarProps {
   activeTab: GlobalTab;
   onTabChange: (tab: GlobalTab) => void;
 }
 
-// Shared global nav model (workspace/library/playground + settings). Reused by
+// Shared global nav model (workspace/ecommerce/library/playground + settings). Reused by
 // the desktop GlobalSidebar (below) and the mobile BottomTabBar (md:hidden).
 export const GLOBAL_NAV_ITEMS: { id: GlobalTab; icon: typeof LayoutGrid; hash: string }[] = [
   { id: "workspace", icon: LayoutGrid, hash: "#/" },
+  { id: "ecommerce", icon: ShoppingBag, hash: "#/ecommerce" },
   { id: "library", icon: Layers, hash: "#/library" },
   { id: "editor", icon: FileText, hash: "#/studio/editor" },
   { id: "playground", icon: Wand2, hash: "#/playground" },
@@ -103,7 +104,7 @@ export default function GlobalSidebar({ activeTab, onTabChange }: GlobalSidebarP
 
       {/* Primary navigation */}
       <nav className="flex-1 flex flex-col gap-0.5 p-2.5" aria-label={t("mainNavAria")}>
-        {GLOBAL_NAV_ITEMS.slice(0, 4).map((item) => (
+        {GLOBAL_NAV_ITEMS.filter((item) => item.id !== "settings").map((item) => (
           <NavButton
             key={item.id}
             active={activeTab === item.id}

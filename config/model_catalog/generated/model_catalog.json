@@ -6,8 +6,13 @@
       "happyhorse-1.1-i2v": "happyhorse/happyhorse-1.1-video#i2v",
       "happyhorse-1.1-r2v": "happyhorse/happyhorse-1.1-video#r2v",
       "happyhorse-1.1-t2v": "happyhorse/happyhorse-1.1-t2v#i2v",
+      "image-01": "minimax/image-01#image",
       "kling-v3-i2v": "kling/kling-v3-video#i2v",
       "kling-v3-r2v": "kling/kling-v3-video#r2v",
+      "minimax-hailuo-02-i2v": "minimax/minimax-hailuo-02#i2v",
+      "minimax-hailuo-02-t2v": "minimax/minimax-hailuo-02#t2v",
+      "minimax-hailuo-2.3-i2v": "minimax/minimax-hailuo-2.3#i2v",
+      "minimax-hailuo-2.3-t2v": "minimax/minimax-hailuo-2.3#t2v",
       "pixverse-c1-i2v": "pixverse/pixverse-c1-video#i2v",
       "pixverse-c1-r2v": "pixverse/pixverse-c1-video#r2v",
       "pixverse-v4-i2v": "pixverse/pixverse-v4-i2v#i2v",
@@ -196,6 +201,55 @@
         "reference_video_input_mode": {
           "dashscope": "dashscope_temp_file_url",
           "vendor": "kling_vendor_video_url"
+        }
+      }
+    },
+    "minimax": {
+      "backend_env_key": null,
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "display_name": "MiniMax (海螺 AI)",
+      "docs": {
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "family": "minimax",
+      "models": [
+        "image-01",
+        "minimax-hailuo-02-i2v",
+        "minimax-hailuo-02-t2v",
+        "minimax-hailuo-2.3-i2v",
+        "minimax-hailuo-2.3-t2v"
+      ],
+      "provider": "minimax",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "supported_backends": [
+        "minimax"
+      ],
+      "supported_modalities": [
+        "t2i",
+        "i2i",
+        "t2v",
+        "i2v"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
         }
       }
     },
@@ -748,6 +802,190 @@
         "reference_video_input_mode": {
           "dashscope": "dashscope_temp_file_url",
           "vendor": "kling_vendor_video_url"
+        }
+      }
+    },
+    "minimax/image-01": {
+      "backend_env_key": null,
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "MiniMax Image-01 text-to-image and subject-reference image generation",
+      "display_name": "MiniMax Image-01",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/image-01"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "family": "minimax",
+      "id": "minimax/image-01",
+      "legacy_model_ids": [
+        "image-01"
+      ],
+      "modes": [
+        "minimax/image-01#image"
+      ],
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "runtime": {
+        "minimax": {
+          "gateway": "minimax"
+        }
+      },
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "supported_modalities": [
+        "t2i",
+        "i2i",
+        "t2v",
+        "i2v"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      }
+    },
+    "minimax/minimax-hailuo-02": {
+      "backend_env_key": null,
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "MiniMax Hailuo 02 fast video generation (T2V & I2V)",
+      "display_name": "MiniMax Hailuo 02",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/hailuo-02"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "family": "minimax",
+      "id": "minimax/minimax-hailuo-02",
+      "legacy_model_ids": [
+        "minimax-hailuo-02-i2v",
+        "minimax-hailuo-02-t2v"
+      ],
+      "modes": [
+        "minimax/minimax-hailuo-02#i2v",
+        "minimax/minimax-hailuo-02#t2v"
+      ],
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "runtime": {
+        "minimax": {
+          "gateway": "minimax"
+        }
+      },
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "supported_modalities": [
+        "t2i",
+        "i2i",
+        "t2v",
+        "i2v"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      }
+    },
+    "minimax/minimax-hailuo-2.3": {
+      "backend_env_key": null,
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "MiniMax Hailuo 2.3 video generation (T2V & I2V)",
+      "display_name": "MiniMax Hailuo 2.3",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/hailuo-2.3"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "family": "minimax",
+      "id": "minimax/minimax-hailuo-2.3",
+      "legacy_model_ids": [
+        "minimax-hailuo-2.3-i2v",
+        "minimax-hailuo-2.3-t2v"
+      ],
+      "modes": [
+        "minimax/minimax-hailuo-2.3#i2v",
+        "minimax/minimax-hailuo-2.3#t2v"
+      ],
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "runtime": {
+        "minimax": {
+          "gateway": "minimax"
+        }
+      },
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "supported_modalities": [
+        "t2i",
+        "i2i",
+        "t2v",
+        "i2v"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
         }
       }
     },
@@ -2525,6 +2763,84 @@
         "visible_in": []
       }
     },
+    "image-01": {
+      "backend_env_key": null,
+      "capabilities": [
+        "t2i",
+        "i2i"
+      ],
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "MiniMax Image-01 text-to-image and subject-reference image generation",
+      "display_name": "MiniMax Image-01",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/image-01"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "duration": null,
+      "family": "minimax",
+      "id": "image-01",
+      "inputs": {},
+      "params": {
+        "negativePrompt": false,
+        "promptExtend": true,
+        "seed": false,
+        "size": {
+          "default": "1024*1024",
+          "options": [
+            "1024*1024",
+            "1280*720",
+            "720*1280",
+            "1664*928",
+            "768*1344"
+          ]
+        },
+        "watermark": false
+      },
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      },
+      "ui": {
+        "badges": [
+          "new"
+        ],
+        "order": 96,
+        "recommended": true,
+        "selection_group": "image",
+        "visible_in": [
+          "project_settings",
+          "series_settings",
+          "global_settings"
+        ]
+      }
+    },
     "kling-v3-i2v": {
       "backend_env_key": "KLING_PROVIDER_MODE",
       "capabilities": [
@@ -2727,6 +3043,340 @@
         "order": 80,
         "recommended": false,
         "selection_group": "r2v",
+        "visible_in": [
+          "project_settings",
+          "series_settings",
+          "video_sidebar",
+          "global_settings"
+        ]
+      }
+    },
+    "minimax-hailuo-02-i2v": {
+      "backend_env_key": null,
+      "capabilities": [
+        "i2v"
+      ],
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "Image-to-video generation via MiniMax Hailuo 02",
+      "display_name": "MiniMax Hailuo 02 I2V",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/hailuo-02"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "duration": {
+        "default": 6,
+        "options": [
+          6,
+          10
+        ],
+        "type": "discrete"
+      },
+      "family": "minimax",
+      "id": "minimax-hailuo-02-i2v",
+      "inputs": {
+        "reference_images": {
+          "max": 1,
+          "reference_type": "image"
+        }
+      },
+      "params": {
+        "negativePrompt": false,
+        "promptExtend": true,
+        "resolution": {
+          "default": "768P",
+          "options": [
+            "768P",
+            "1080P"
+          ]
+        },
+        "seed": false,
+        "watermark": false
+      },
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      },
+      "ui": {
+        "badges": [],
+        "order": 92,
+        "recommended": false,
+        "selection_group": "i2v",
+        "visible_in": [
+          "project_settings",
+          "series_settings",
+          "video_sidebar",
+          "global_settings"
+        ]
+      }
+    },
+    "minimax-hailuo-02-t2v": {
+      "backend_env_key": null,
+      "capabilities": [
+        "t2v"
+      ],
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "Text-to-video generation via MiniMax Hailuo 02",
+      "display_name": "MiniMax Hailuo 02 T2V",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/hailuo-02"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "duration": {
+        "default": 6,
+        "options": [
+          6,
+          10
+        ],
+        "type": "discrete"
+      },
+      "family": "minimax",
+      "id": "minimax-hailuo-02-t2v",
+      "inputs": {},
+      "params": {
+        "negativePrompt": false,
+        "promptExtend": true,
+        "resolution": {
+          "default": "768P",
+          "options": [
+            "768P",
+            "1080P"
+          ]
+        },
+        "seed": false,
+        "watermark": false
+      },
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      },
+      "ui": {
+        "badges": [],
+        "order": 87,
+        "recommended": false,
+        "selection_group": "t2v",
+        "visible_in": [
+          "project_settings",
+          "series_settings",
+          "video_sidebar",
+          "global_settings"
+        ]
+      }
+    },
+    "minimax-hailuo-2.3-i2v": {
+      "backend_env_key": null,
+      "capabilities": [
+        "i2v"
+      ],
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "Image-to-video generation via MiniMax Hailuo 2.3",
+      "display_name": "MiniMax Hailuo 2.3 I2V",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/hailuo-2.3"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "duration": {
+        "default": 6,
+        "options": [
+          6,
+          10
+        ],
+        "type": "discrete"
+      },
+      "family": "minimax",
+      "id": "minimax-hailuo-2.3-i2v",
+      "inputs": {
+        "reference_images": {
+          "max": 1,
+          "reference_type": "image"
+        }
+      },
+      "params": {
+        "negativePrompt": false,
+        "promptExtend": true,
+        "resolution": {
+          "default": "768P",
+          "options": [
+            "768P",
+            "1080P"
+          ]
+        },
+        "seed": false,
+        "watermark": false
+      },
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      },
+      "ui": {
+        "badges": [
+          "new"
+        ],
+        "order": 91,
+        "recommended": false,
+        "selection_group": "i2v",
+        "visible_in": [
+          "project_settings",
+          "series_settings",
+          "video_sidebar",
+          "global_settings"
+        ]
+      }
+    },
+    "minimax-hailuo-2.3-t2v": {
+      "backend_env_key": null,
+      "capabilities": [
+        "t2v"
+      ],
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "Text-to-video generation via MiniMax Hailuo 2.3",
+      "display_name": "MiniMax Hailuo 2.3 T2V",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/hailuo-2.3"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "duration": {
+        "default": 6,
+        "options": [
+          6,
+          10
+        ],
+        "type": "discrete"
+      },
+      "family": "minimax",
+      "id": "minimax-hailuo-2.3-t2v",
+      "inputs": {},
+      "params": {
+        "negativePrompt": false,
+        "promptExtend": true,
+        "resolution": {
+          "default": "768P",
+          "options": [
+            "768P",
+            "1080P"
+          ]
+        },
+        "seed": false,
+        "watermark": false
+      },
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      },
+      "ui": {
+        "badges": [
+          "new"
+        ],
+        "order": 86,
+        "recommended": false,
+        "selection_group": "t2v",
         "visible_in": [
           "project_settings",
           "series_settings",
@@ -5824,6 +6474,458 @@
         "order": 80,
         "recommended": false,
         "selection_group": "r2v",
+        "visible_in": [
+          "project_settings",
+          "series_settings",
+          "video_sidebar",
+          "global_settings"
+        ]
+      }
+    },
+    "minimax/image-01#image": {
+      "backend_env_key": null,
+      "capabilities": [
+        "t2i",
+        "i2i"
+      ],
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "MiniMax Image-01 text-to-image and subject-reference image generation",
+      "display_name": "MiniMax Image-01",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/image-01"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "duration": null,
+      "family": "minimax",
+      "id": "minimax/image-01#image",
+      "inputs": {},
+      "legacy_model_id": "image-01",
+      "mode": "image",
+      "model_line_id": "minimax/image-01",
+      "params": {
+        "negativePrompt": false,
+        "promptExtend": true,
+        "seed": false,
+        "size": {
+          "default": "1024*1024",
+          "options": [
+            "1024*1024",
+            "1280*720",
+            "720*1280",
+            "1664*928",
+            "768*1344"
+          ]
+        },
+        "watermark": false
+      },
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "runtime": {
+        "minimax": {
+          "gateway": "minimax"
+        }
+      },
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      },
+      "ui": {
+        "badges": [
+          "new"
+        ],
+        "order": 96,
+        "recommended": true,
+        "selection_group": "image",
+        "visible_in": [
+          "project_settings",
+          "series_settings",
+          "global_settings"
+        ]
+      }
+    },
+    "minimax/minimax-hailuo-02#i2v": {
+      "backend_env_key": null,
+      "capabilities": [
+        "i2v"
+      ],
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "Image-to-video generation via MiniMax Hailuo 02",
+      "display_name": "MiniMax Hailuo 02 I2V",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/hailuo-02"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "duration": {
+        "default": 6,
+        "options": [
+          6,
+          10
+        ],
+        "type": "discrete"
+      },
+      "family": "minimax",
+      "id": "minimax/minimax-hailuo-02#i2v",
+      "inputs": {
+        "reference_images": {
+          "max": 1,
+          "reference_type": "image"
+        }
+      },
+      "legacy_model_id": "minimax-hailuo-02-i2v",
+      "mode": "i2v",
+      "model_line_id": "minimax/minimax-hailuo-02",
+      "params": {
+        "negativePrompt": false,
+        "promptExtend": true,
+        "resolution": {
+          "default": "768P",
+          "options": [
+            "768P",
+            "1080P"
+          ]
+        },
+        "seed": false,
+        "watermark": false
+      },
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "runtime": {
+        "minimax": {
+          "gateway": "minimax"
+        }
+      },
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      },
+      "ui": {
+        "badges": [],
+        "order": 92,
+        "recommended": false,
+        "selection_group": "i2v",
+        "visible_in": [
+          "project_settings",
+          "series_settings",
+          "video_sidebar",
+          "global_settings"
+        ]
+      }
+    },
+    "minimax/minimax-hailuo-02#t2v": {
+      "backend_env_key": null,
+      "capabilities": [
+        "t2v"
+      ],
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "Text-to-video generation via MiniMax Hailuo 02",
+      "display_name": "MiniMax Hailuo 02 T2V",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/hailuo-02"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "duration": {
+        "default": 6,
+        "options": [
+          6,
+          10
+        ],
+        "type": "discrete"
+      },
+      "family": "minimax",
+      "id": "minimax/minimax-hailuo-02#t2v",
+      "inputs": {},
+      "legacy_model_id": "minimax-hailuo-02-t2v",
+      "mode": "t2v",
+      "model_line_id": "minimax/minimax-hailuo-02",
+      "params": {
+        "negativePrompt": false,
+        "promptExtend": true,
+        "resolution": {
+          "default": "768P",
+          "options": [
+            "768P",
+            "1080P"
+          ]
+        },
+        "seed": false,
+        "watermark": false
+      },
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "runtime": {
+        "minimax": {
+          "gateway": "minimax"
+        }
+      },
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      },
+      "ui": {
+        "badges": [],
+        "order": 87,
+        "recommended": false,
+        "selection_group": "t2v",
+        "visible_in": [
+          "project_settings",
+          "series_settings",
+          "video_sidebar",
+          "global_settings"
+        ]
+      }
+    },
+    "minimax/minimax-hailuo-2.3#i2v": {
+      "backend_env_key": null,
+      "capabilities": [
+        "i2v"
+      ],
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "Image-to-video generation via MiniMax Hailuo 2.3",
+      "display_name": "MiniMax Hailuo 2.3 I2V",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/hailuo-2.3"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "duration": {
+        "default": 6,
+        "options": [
+          6,
+          10
+        ],
+        "type": "discrete"
+      },
+      "family": "minimax",
+      "id": "minimax/minimax-hailuo-2.3#i2v",
+      "inputs": {
+        "reference_images": {
+          "max": 1,
+          "reference_type": "image"
+        }
+      },
+      "legacy_model_id": "minimax-hailuo-2.3-i2v",
+      "mode": "i2v",
+      "model_line_id": "minimax/minimax-hailuo-2.3",
+      "params": {
+        "negativePrompt": false,
+        "promptExtend": true,
+        "resolution": {
+          "default": "768P",
+          "options": [
+            "768P",
+            "1080P"
+          ]
+        },
+        "seed": false,
+        "watermark": false
+      },
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "runtime": {
+        "minimax": {
+          "gateway": "minimax"
+        }
+      },
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      },
+      "ui": {
+        "badges": [
+          "new"
+        ],
+        "order": 91,
+        "recommended": false,
+        "selection_group": "i2v",
+        "visible_in": [
+          "project_settings",
+          "series_settings",
+          "video_sidebar",
+          "global_settings"
+        ]
+      }
+    },
+    "minimax/minimax-hailuo-2.3#t2v": {
+      "backend_env_key": null,
+      "capabilities": [
+        "t2v"
+      ],
+      "credential_sources": {
+        "minimax": [
+          "MINIMAX_API_KEY"
+        ]
+      },
+      "default_backend": "minimax",
+      "description": "Text-to-video generation via MiniMax Hailuo 2.3",
+      "display_name": "MiniMax Hailuo 2.3 T2V",
+      "docs": {
+        "context_hub_doc_ids": [
+          "minimax/hailuo-2.3"
+        ],
+        "official_snapshot_ids": [
+          "minimax/hailuo/2026-12-03"
+        ]
+      },
+      "duration": {
+        "default": 6,
+        "options": [
+          6,
+          10
+        ],
+        "type": "discrete"
+      },
+      "family": "minimax",
+      "id": "minimax/minimax-hailuo-2.3#t2v",
+      "inputs": {},
+      "legacy_model_id": "minimax-hailuo-2.3-t2v",
+      "mode": "t2v",
+      "model_line_id": "minimax/minimax-hailuo-2.3",
+      "params": {
+        "negativePrompt": false,
+        "promptExtend": true,
+        "resolution": {
+          "default": "768P",
+          "options": [
+            "768P",
+            "1080P"
+          ]
+        },
+        "seed": false,
+        "watermark": false
+      },
+      "provider": "minimax",
+      "release_stage": "stable",
+      "routing_prefixes": [
+        "image-01",
+        "minimax-hailuo-",
+        "minimax/minimax-"
+      ],
+      "runtime": {
+        "minimax": {
+          "gateway": "minimax"
+        }
+      },
+      "status": "active",
+      "supported_backends": [
+        "minimax"
+      ],
+      "transport": {
+        "audio_input_mode": {
+          "minimax": "minimax_audio_url"
+        },
+        "image_input_mode": {
+          "minimax": "minimax_base64_image"
+        },
+        "reference_video_input_mode": {
+          "minimax": "minimax_video_url"
+        }
+      },
+      "ui": {
+        "badges": [
+          "new"
+        ],
+        "order": 86,
+        "recommended": false,
+        "selection_group": "t2v",
         "visible_in": [
           "project_settings",
           "series_settings",

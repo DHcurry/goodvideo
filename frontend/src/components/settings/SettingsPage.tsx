@@ -47,12 +47,14 @@ type EnvConfig = EnvConfigPayload & {
   KLING_SECRET_KEY: string;
   VIDU_API_KEY: string;
   MULEROUTER_API_KEY: string;
+  MINIMAX_API_KEY: string;
   MULERUN_CLI_LOGGED_IN?: boolean;
   endpoint_overrides: Record<string, string>;
 };
 
 const ENDPOINT_PROVIDERS = [
   { key: "DASHSCOPE_BASE_URL", label: "DashScope", placeholder: "https://dashscope.aliyuncs.com" },
+  { key: "MINIMAX_BASE_URL", label: "MiniMax", placeholder: "https://api.minimaxi.com" },
   { key: "KLING_BASE_URL", label: "Kling", placeholder: "https://api-beijing.klingai.com/v1" },
   { key: "VIDU_BASE_URL", label: "Vidu", placeholder: "https://api.vidu.cn/ent/v2" },
   { key: "MULEROUTER_BASE_URL", label: "MuleRouter", placeholder: "https://api.mulerouter.ai" },
@@ -73,6 +75,7 @@ const DEFAULT_CONFIG: EnvConfig = {
   KLING_SECRET_KEY: "",
   VIDU_API_KEY: "",
   MULEROUTER_API_KEY: "",
+  MINIMAX_API_KEY: "",
   endpoint_overrides: {},
 };
 
@@ -89,7 +92,9 @@ const normalizeEnvConfig = (existing: EnvConfig, data?: EnvConfigPayload): EnvCo
 
 const getValidationErrors = (env: EnvConfig): string[] => {
   const errors: string[] = [];
-  if (!env.DASHSCOPE_API_KEY?.trim()) errors.push("DashScope API Key");
+  if (!env.DASHSCOPE_API_KEY?.trim() && !env.MINIMAX_API_KEY?.trim()) {
+    errors.push("DashScope API Key 或 MiniMax API Key（至少填写一项）");
+  }
   if (env.KLING_PROVIDER_MODE === "vendor") {
     if (!env.KLING_ACCESS_KEY?.trim()) errors.push("Kling Access Key (vendor mode)");
     if (!env.KLING_SECRET_KEY?.trim()) errors.push("Kling Secret Key (vendor mode)");
@@ -825,6 +830,18 @@ export default function SettingsPage() {
                 <p className="text-[0.6875rem] text-text-muted mt-1">{t("mulerunKeyHint")}</p>
               </div>
             </details>
+          </FormRow>
+
+          <FormRow
+            label="MiniMax (海螺 AI)"
+            hint="全栈驱动 LLM（剧本/卖点）、Image-01 生图、海螺 Hailuo 2.3/02 视频及 Speech 2.8 配音，Studio / Playground / 带货画布全局通用。国际站账号请在下方高级端点将 MINIMAX_BASE_URL 设为 https://api.minimax.io。"
+          >
+            <FieldLabel>MINIMAX_API_KEY</FieldLabel>
+            <KeyField
+              value={config.MINIMAX_API_KEY}
+              onChange={(v) => setConfig((c) => ({ ...c, MINIMAX_API_KEY: v }))}
+              placeholder="eyJ... 或 sk-..."
+            />
           </FormRow>
 
           <FormRow label={t("advancedEndpointsLabel")} hint={t("advancedEndpointsHint")}>

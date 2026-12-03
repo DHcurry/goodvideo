@@ -413,6 +413,7 @@
   },
   "nav": {
     "workspace": "Workspace",
+    "ecommerce": "E-Commerce",
     "library": "Library",
     "editor": "Script Editor",
     "playground": "Playground",

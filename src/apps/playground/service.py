@@ -41,6 +41,8 @@ class PlaygroundService:
         self._kling_model = None
         self._vidu_model = None
         self._mulerouter_video_model = None
+        self._minimax_image_model = None
+        self._minimax_video_model = None
         self._mulerouter_image_model = None
 
     # ------------------------------------------------------------------
@@ -191,6 +193,8 @@ class PlaygroundService:
             try:
                 if model_lower.startswith("gpt-image"):
                     self._generate_image_mulerouter(gen, out_path, idx)
+                elif model_lower.startswith(("image-01", "minimax")):
+                    self._generate_image_minimax(gen, out_path, idx)
                 else:
                     self._generate_image_wanx(gen, out_path, idx)
 
@@ -261,6 +265,27 @@ class PlaygroundService:
             **kwargs,
         )
 
+    def _generate_image_minimax(self, gen: PlaygroundGeneration, out_path: str, _idx: int) -> None:
+        """Delegate to :class:`MiniMaxImageModel` (image-01)."""
+        from ...models.minimax import MiniMaxImageModel
+
+        if self._minimax_image_model is None:
+            self._minimax_image_model = MiniMaxImageModel({})
+
+        params = gen.parameters
+        kwargs = {
+            "model_name": gen.model_id,
+            "size": params.get("size", "1024*1024"),
+        }
+        if gen.mode == PlaygroundMode.I2I and gen.input_media:
+            kwargs["ref_image_paths"] = list(gen.input_media)
+
+        self._minimax_image_model.generate(
+            prompt=gen.prompt,
+            output_path=out_path,
+            **kwargs,
+        )
+
     # ------------------------------------------------------------------
     # Video generation (t2v / i2v / r2v / v2v)
     # ------------------------------------------------------------------
@@ -276,7 +301,9 @@ class PlaygroundService:
             out_path = os.path.join(VIDEO_OUTPUT_DIR, out_filename)
 
             try:
-                if model_lower.startswith("seedance"):
+                if model_lower.startswith(("minimax", "hailuo")):
+                    self._generate_video_minimax(gen, out_path)
+                elif model_lower.startswith("seedance"):
                     self._generate_video_mulerouter(gen, out_path)
                 elif model_lower.startswith("kling"):
                     self._generate_video_kling(gen, out_path)
@@ -372,6 +399,26 @@ class PlaygroundService:
             img_url=img_url,
             img_path=img_path,
             **kwargs,
+        )
+
+    def _generate_video_minimax(self, gen: PlaygroundGeneration, out_path: str) -> None:
+        """Delegate to :class:`MiniMaxVideoModel` (Hailuo 2.3 / 02)."""
+        from ...models.minimax import MiniMaxVideoModel
+
+        if self._minimax_video_model is None:
+            self._minimax_video_model = MiniMaxVideoModel({})
+
+        params = gen.parameters
+        img_path, img_url = self._resolve_first_input_media(gen)
+
+        self._minimax_video_model.generate(
+            prompt=gen.prompt,
+            output_path=out_path,
+            img_url=img_url,
+            img_path=img_path,
+            model=gen.model_id,
+            duration=params.get("duration", 6),
+            resolution=params.get("resolution", "768P"),
         )
 
     def _generate_video_kling(self, gen: PlaygroundGeneration, out_path: str) -> None:

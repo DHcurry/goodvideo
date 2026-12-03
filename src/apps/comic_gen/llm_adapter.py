@@ -25,7 +25,16 @@ class LLMAdapter:
     """Unified LLM call interface supporting DashScope and OpenAI-compatible APIs."""
 
     def __init__(self):
-        self.provider = os.getenv("LLM_PROVIDER", "dashscope").lower()
+        configured_provider = os.getenv("LLM_PROVIDER", "dashscope").strip().lower()
+        # Auto-select MiniMax LLM when DashScope is not configured but MINIMAX_API_KEY is present
+        if (
+            configured_provider == "dashscope"
+            and not (os.getenv("DASHSCOPE_API_KEY") or "").strip()
+            and (os.getenv("MINIMAX_API_KEY") or "").strip()
+        ):
+            self.provider = "minimax"
+        else:
+            self.provider = configured_provider
         self._client = None
         logger.info(f"LLM Adapter initialized with provider: {self.provider}")
 
@@ -33,6 +42,8 @@ class LLMAdapter:
     def is_configured(self) -> bool:
         if self.provider == "openai":
             return bool(os.getenv("OPENAI_API_KEY"))
+        if self.provider == "minimax":
+            return bool(os.getenv("MINIMAX_API_KEY"))
         return bool(os.getenv("DASHSCOPE_API_KEY"))
 
     def _get_client(self):
@@ -50,6 +61,12 @@ class LLMAdapter:
                     api_key=os.getenv("OPENAI_API_KEY"),
                     base_url=os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1"),
                 )
+            elif self.provider == "minimax":
+                minimax_base = (os.getenv("MINIMAX_BASE_URL") or "https://api.minimaxi.com").strip().rstrip("/")
+                self._client = OpenAI(
+                    api_key=os.getenv("MINIMAX_API_KEY"),
+                    base_url=f"{minimax_base}/v1",
+                )
             else:
                 # DashScope uses OpenAI-compatible endpoint
                 self._client = OpenAI(
@@ -62,10 +79,13 @@ class LLMAdapter:
     # 最终回退到 qwen-plus alias（始终指向最新稳定通用版）。
     # 维护 fallback chain 而不是硬写一个名字，避免新版本上下线时整条 LLM 链断掉。
     _DASHSCOPE_MODEL_FALLBACK_CHAIN = ["qwen3.7-plus", "qwen3.6-plus", "qwen-plus"]
+    _MINIMAX_MODEL_FALLBACK_CHAIN = ["MiniMax-M3.1-Flash", "MiniMax-M3"]
 
     def _get_default_model(self) -> str:
         if self.provider == "openai":
             return os.getenv("OPENAI_MODEL", "gpt-4o")
+        if self.provider == "minimax":
+            return os.getenv("MINIMAX_LLM_MODEL") or self._MINIMAX_MODEL_FALLBACK_CHAIN[0]
         return self._DASHSCOPE_MODEL_FALLBACK_CHAIN[0]
 
     def chat(
@@ -94,28 +114,34 @@ class LLMAdapter:
         if model:
             return self._chat_once(client, model, messages, response_format)
 
-        # Provider 默认路径：DashScope 走 fallback chain，OpenAI 单次尝试。
+        # Provider 默认路径：DashScope / MiniMax 走 fallback chain，OpenAI 单次尝试。
         if self.provider == "openai":
             return self._chat_once(client, self._get_default_model(), messages, response_format)
 
+        if self.provider == "minimax":
+            override = (os.getenv("MINIMAX_LLM_MODEL") or "").strip()
+            chain = [override] + [m for m in self._MINIMAX_MODEL_FALLBACK_CHAIN if m != override] if override else self._MINIMAX_MODEL_FALLBACK_CHAIN
+        else:
+            chain = self._DASHSCOPE_MODEL_FALLBACK_CHAIN
+
         last_err: Optional[Exception] = None
-        for idx, candidate in enumerate(self._DASHSCOPE_MODEL_FALLBACK_CHAIN):
+        for idx, candidate in enumerate(chain):
             try:
                 return self._chat_once(client, candidate, messages, response_format)
             except RuntimeError as e:
                 # 仅在 "模型不存在 / 不可用" 类错误时回退；其他错误（鉴权、限流、网络）
-                # 直接抛，不浪费第二次重试。判定关键字宽松匹配 DashScope 文案。
+                # 直接抛，不浪费第二次重试。判定关键字宽松匹配 DashScope/MiniMax 文案。
                 msg = str(e).lower()
                 is_model_unavailable = any(k in msg for k in (
                     "model not found", "invalidmodel", "model_not_found",
                     "no such model", "not supported", "modelnotfound", "404",
                 ))
                 last_err = e
-                if is_model_unavailable and idx < len(self._DASHSCOPE_MODEL_FALLBACK_CHAIN) - 1:
-                    next_candidate = self._DASHSCOPE_MODEL_FALLBACK_CHAIN[idx + 1]
+                if is_model_unavailable and idx < len(chain) - 1:
+                    next_candidate = chain[idx + 1]
                     logger.warning(
-                        "DashScope model %s unavailable (%s); falling back to %s",
-                        candidate, e, next_candidate,
+                        "%s model %s unavailable (%s); falling back to %s",
+                        self.provider, candidate, e, next_candidate,
                     )
                     continue
                 raise
@@ -140,5 +166,5 @@ class LLMAdapter:
             response = client.chat.completions.create(**kwargs)
             return response.choices[0].message.content
         except Exception as e:
-            provider_label = "DashScope" if self.provider != "openai" else "OpenAI"
+            provider_label = {"minimax": "MiniMax", "openai": "OpenAI"}.get(self.provider, "DashScope")
             raise RuntimeError(f"{provider_label} API error: {e}") from e

@@ -18,5 +18,10 @@ class ModelFactory:
         elif model_name in ('seedance', 'seedance-2.0'):
             from .mulerouter import MuleRouterVideoModel
             return MuleRouterVideoModel(config.get('model') or {})
+        elif model_name and (
+            model_name.lower().startswith(('minimax', 'hailuo'))
+        ):
+            from .minimax import MiniMaxVideoModel
+            return MiniMaxVideoModel(config.get('model') or {})
         else:
             raise ValueError(f"Unknown model: {model_name}")

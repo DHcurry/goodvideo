@@ -1,0 +1,175 @@
+family: minimax
+display_name: "MiniMax (海螺 AI)"
+provider: minimax
+routing_prefixes:
+  - image-01
+  - minimax-hailuo-
+  - minimax/minimax-
+supported_backends:
+  - minimax
+default_backend: minimax
+credential_sources:
+  minimax:
+    - MINIMAX_API_KEY
+supported_modalities:
+  - t2i
+  - i2i
+  - t2v
+  - i2v
+docs:
+  official_snapshot_ids:
+    - minimax/hailuo/2026-12-03
+transport:
+  image_input_mode:
+    minimax: minimax_base64_image
+  audio_input_mode:
+    minimax: minimax_audio_url
+  reference_video_input_mode:
+    minimax: minimax_video_url
+models:
+  - id: image-01
+    display_name: MiniMax Image-01
+    description: MiniMax Image-01 text-to-image and subject-reference image generation
+    status: active
+    release_stage: stable
+    capabilities: [t2i, i2i]
+    docs:
+      context_hub_doc_ids:
+        - minimax/image-01
+    runtime:
+      minimax:
+        gateway: minimax
+    ui:
+      selection_group: image
+      visible_in: [project_settings, series_settings, global_settings]
+      order: 96
+      recommended: true
+      badges: [new]
+    params:
+      size:
+        options: ["1024*1024", "1280*720", "720*1280", "1664*928", "768*1344"]
+        default: "1024*1024"
+      negativePrompt: false
+      seed: false
+      promptExtend: true
+      watermark: false
+
+  - id: minimax/minimax-hailuo-2.3
+    display_name: MiniMax Hailuo 2.3
+    description: MiniMax Hailuo 2.3 video generation (T2V & I2V)
+    status: active
+    release_stage: stable
+    docs:
+      context_hub_doc_ids:
+        - minimax/hailuo-2.3
+    runtime:
+      minimax:
+        gateway: minimax
+    modes:
+      t2v:
+        legacy_id: minimax-hailuo-2.3-t2v
+        display_name: MiniMax Hailuo 2.3 T2V
+        description: Text-to-video generation via MiniMax Hailuo 2.3
+        capabilities: [t2v]
+        ui:
+          selection_group: t2v
+          visible_in: [project_settings, series_settings, video_sidebar, global_settings]
+          order: 86
+          badges: [new]
+        duration:
+          type: discrete
+          options: [6, 10]
+          default: 6
+        params:
+          resolution:
+            options: [768P, 1080P]
+            default: 768P
+          seed: false
+          negativePrompt: false
+          promptExtend: true
+          watermark: false
+      i2v:
+        legacy_id: minimax-hailuo-2.3-i2v
+        display_name: MiniMax Hailuo 2.3 I2V
+        description: Image-to-video generation via MiniMax Hailuo 2.3
+        capabilities: [i2v]
+        ui:
+          selection_group: i2v
+          visible_in: [project_settings, series_settings, video_sidebar, global_settings]
+          order: 91
+          badges: [new]
+        duration:
+          type: discrete
+          options: [6, 10]
+          default: 6
+        params:
+          resolution:
+            options: [768P, 1080P]
+            default: 768P
+          seed: false
+          negativePrompt: false
+          promptExtend: true
+          watermark: false
+        inputs:
+          reference_images:
+            max: 1
+            reference_type: image
+
+  - id: minimax/minimax-hailuo-02
+    display_name: MiniMax Hailuo 02
+    description: MiniMax Hailuo 02 fast video generation (T2V & I2V)
+    status: active
+    release_stage: stable
+    docs:
+      context_hub_doc_ids:
+        - minimax/hailuo-02
+    runtime:
+      minimax:
+        gateway: minimax
+    modes:
+      t2v:
+        legacy_id: minimax-hailuo-02-t2v
+        display_name: MiniMax Hailuo 02 T2V
+        description: Text-to-video generation via MiniMax Hailuo 02
+        capabilities: [t2v]
+        ui:
+          selection_group: t2v
+          visible_in: [project_settings, series_settings, video_sidebar, global_settings]
+          order: 87
+        duration:
+          type: discrete
+          options: [6, 10]
+          default: 6
+        params:
+          resolution:
+            options: [768P, 1080P]
+            default: 768P
+          seed: false
+          negativePrompt: false
+          promptExtend: true
+          watermark: false
+      i2v:
+        legacy_id: minimax-hailuo-02-i2v
+        display_name: MiniMax Hailuo 02 I2V
+        description: Image-to-video generation via MiniMax Hailuo 02
+        capabilities: [i2v]
+        ui:
+          selection_group: i2v
+          visible_in: [project_settings, series_settings, video_sidebar, global_settings]
+          order: 92
+        duration:
+          type: discrete
+          options: [6, 10]
+          default: 6
+        params:
+          resolution:
+            options: [768P, 1080P]
+            default: 768P
+          seed: false
+          negativePrompt: false
+          promptExtend: true
+          watermark: false
+        inputs:
+          reference_images:
+            max: 1
+            reference_type: image

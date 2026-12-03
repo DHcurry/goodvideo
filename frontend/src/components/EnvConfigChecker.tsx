@@ -19,19 +19,24 @@ export default function EnvConfigChecker() {
 
   const checkEnvConfig = async () => {
     try {
+      // 带货视频工作台自带云端 Key 状态提示与免 Key 演示模式，不强制弹窗阻断页面
+      if (typeof window !== "undefined" && window.location.hash.startsWith("#/ecommerce")) {
+        return;
+      }
       const config = await api.getEnvConfig();
-      // 空值和空字符串都视为未配置
+      // 空值和空字符串都视为未配置；支持 DashScope 或 MiniMax 任一核心 Key
       const dashscopeKey = config.DASHSCOPE_API_KEY?.trim();
-      const hasRequired = dashscopeKey && dashscopeKey.length > 0;
+      const minimaxKey = (config as Record<string, string | undefined>).MINIMAX_API_KEY?.trim();
+      const hasRequired = Boolean((dashscopeKey && dashscopeKey.length > 0) || (minimaxKey && minimaxKey.length > 0));
       
       if (!hasRequired) {
-        setEnvRequired(true);
+        // 允许关闭对话框，避免用户在未填写 Key 时无法切换到带货视频工作台或设置页
+        setEnvRequired(false);
         setIsEnvDialogOpen(true);
       }
     } catch (error) {
       console.error("Failed to check env config:", error);
-      // 如果API调用失败，也显示配置对话框
-      setEnvRequired(true);
+      setEnvRequired(false);
       setIsEnvDialogOpen(true);
     }
   };

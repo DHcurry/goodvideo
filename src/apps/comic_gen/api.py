@@ -70,6 +70,10 @@ if os.path.exists(env_path):
 from ..playground.api import router as playground_router
 app.include_router(playground_router, prefix="/playground")
 
+# Mount e-commerce product-to-video router AFTER .env is loaded
+from ..ecommerce.api import router as ecommerce_router
+app.include_router(ecommerce_router, prefix="/ecommerce")
+
 # Debug: Print OSS configuration at startup
 logger.info(f"STARTUP: OSS_ENDPOINT={os.getenv('OSS_ENDPOINT')}, OSS_BUCKET_NAME={os.getenv('OSS_BUCKET_NAME')}, OSS_BASE_PATH={os.getenv('OSS_BASE_PATH')}")
 
@@ -111,6 +115,10 @@ app.mount("/files", StaticFiles(directory="output"), name="files")
 os.makedirs("output/playground/images", exist_ok=True)
 os.makedirs("output/playground/videos", exist_ok=True)
 app.mount("/files/playground", StaticFiles(directory="output/playground"), name="files_playground")
+
+# Ensure ecommerce output directory exists
+os.makedirs("output/ecommerce", exist_ok=True)
+app.mount("/files/ecommerce", StaticFiles(directory="output/ecommerce"), name="files_ecommerce")
 
 
 # Initialize pipeline
@@ -1133,6 +1141,8 @@ class EnvConfig(ProviderRoutingConfig):
     KLING_SECRET_KEY: Optional[str] = None
     VIDU_API_KEY: Optional[str] = None
     MULEROUTER_API_KEY: Optional[str] = None
+    MINIMAX_API_KEY: Optional[str] = None
+    MINIMAX_BASE_URL: Optional[str] = None
     endpoint_overrides: Dict[str, str] = Field(default_factory=dict)
 
 
@@ -3884,6 +3894,7 @@ SECRET_FIELDS = {
     "KLING_SECRET_KEY",
     "VIDU_API_KEY",
     "MULEROUTER_API_KEY",
+    "MINIMAX_API_KEY",
 }
 
 # Bullet sentinel: never appears in a real key, so the save path can detect an
@@ -3935,6 +3946,8 @@ def get_env_config():
             "KLING_SECRET_KEY": _mask_secret(os.getenv("KLING_SECRET_KEY")),
             "VIDU_API_KEY": _mask_secret(os.getenv("VIDU_API_KEY")),
             "MULEROUTER_API_KEY": _mask_secret(os.getenv("MULEROUTER_API_KEY")),
+            "MINIMAX_API_KEY": _mask_secret(os.getenv("MINIMAX_API_KEY")),
+            "MINIMAX_BASE_URL": os.getenv("MINIMAX_BASE_URL", "https://api.minimaxi.com"),
             # Non-secret config.
             "OSS_BUCKET_NAME": os.getenv("OSS_BUCKET_NAME", ""),
             "OSS_ENDPOINT": os.getenv("OSS_ENDPOINT", ""),
